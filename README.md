@@ -330,6 +330,21 @@ Use `-Verbose` for progress information and `-Debug` for detailed diagnostics:
 Send-Mail -Subject "Test" -Body "Debug test" -To "test@example.com" -Verbose -Debug
 ```
 
+## Security
+
+Every release after 2.0.4 is built by [a public workflow](https://github.com/elekto-com-br/ElektoMailPosh/blob/main/.github/workflows/publish.yml), from a commit of `main` that passed the tests on Windows and Linux, in a job with no third-party tools. A person approves each publication, with a one-time code. The package has no dependencies and no binaries.
+
+Those packages carry a build provenance attestation. To check the one that the Gallery serves:
+
+```powershell
+Invoke-WebRequest https://www.powershellgallery.com/api/v2/package/ElektoMailPosh/<version> -OutFile ElektoMailPosh.nupkg
+gh attestation verify ElektoMailPosh.nupkg --repo elekto-com-br/ElektoMailPosh
+```
+
+The files are not Authenticode signed. In production, pin the version you install.
+
+Found a vulnerability? [Report it privately](https://github.com/elekto-com-br/ElektoMailPosh/security/advisories/new), not in an issue.
+
 ## License
 
 MIT License - see [LICENSE](LICENSE) for details.

@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # publish.yml looks for the checks of this job by their names: change them in both files
+  build:
+    name: Build & Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      # Actions are pinned by commit, tools by exact version: nothing new runs here unreviewed
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Pester and PSScriptAnalyzer
+        shell: pwsh
+        run: |
+          Install-PSResource -Name Pester -Version '[6.2.0]' -Repository PSGallery -TrustRepository -Quiet
+          Install-PSResource -Name PSScriptAnalyzer -Version '[1.25.0]' -Repository PSGallery -TrustRepository -Quiet
+
+      # Parses every script, validates the manifest (and that it has the notes of its version), runs
+      # PSScriptAnalyzer, imports the module, runs the Pester tests and stages ./out/ElektoMailPosh. Some tests are
+      # of one system only, so each runner runs its own.
+      - name: Build and test
+        shell: pwsh
+        run: ./Build.ps1

@@ -1,6 +1,7 @@
 # The actions in the workflows are pinned by commit SHA, so new versions do not arrive by themselves:
 # Dependabot proposes them in a pull request, updating the SHA and its version comment together.
-# The PowerShell tool pinned in the workflow (PSScriptAnalyzer) is not covered: bump it by hand.
+# The PowerShell tools (Pester, PSScriptAnalyzer) pinned in the workflows, ci.yml and publish.yml, and in
+# Tests/Container/Containerfile are not covered: bump them by hand, in the three files alike.
 version: 2
 updates:
   - package-ecosystem: github-actions
